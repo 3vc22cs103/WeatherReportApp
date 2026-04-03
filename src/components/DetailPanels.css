@@ -1,0 +1,136 @@
+/* Detail panel cards */
+
+/* UV */
+.uv-display {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.uv-value {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1;
+}
+.uv-label {
+  font-size: 16px;
+  font-weight: 500;
+}
+.uv-bar-track {
+  height: 8px;
+  background: var(--surface);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.uv-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease-out;
+}
+.uv-tip {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Visibility & Pressure */
+.vp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.vp-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vp-icon { font-size: 20px; }
+.vp-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.vp-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.vp-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.vp-divider {
+  width: 1px;
+  background: var(--border);
+  align-self: stretch;
+  margin: 4px 0;
+}
+.mini-bar-track {
+  height: 4px;
+  background: var(--surface);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.mini-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease-out;
+}
+.wind-dir-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.compass {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.compass-arrow {
+  display: inline-block;
+  transition: transform 0.8s ease-out;
+}
+
+/* Humidity */
+.humidity-display {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.humidity-circle {
+  position: relative;
+  width: 90px; height: 90px;
+  flex-shrink: 0;
+}
+.hum-svg {
+  width: 100%; height: 100%;
+  transform: rotate(0deg);
+}
+.hum-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.hum-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hum-stat { display: flex; flex-direction: column; gap: 2px; }
+.hum-stat-label { font-size: 11px; color: var(--text-muted); }
+.hum-stat-value { font-size: 15px; font-weight: 600; color: var(--text-primary); }

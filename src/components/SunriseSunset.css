@@ -1,0 +1,58 @@
+/* SunriseSunset panel */
+
+.sun-arc-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sun-arc-svg {
+  width: 100%;
+  max-width: 280px;
+  overflow: visible;
+}
+
+.sun-dot {
+  filter: drop-shadow(0 0 6px #fcc934);
+}
+
+.sun-times {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.sun-time-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.sun-icon { font-size: 18px; }
+.sun-label { font-size: 11px; color: var(--text-muted); }
+.sun-value { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+
+.moon-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.moon-icon { font-size: 28px; }
+.moon-phase-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.moon-label { font-size: 11px; color: var(--text-muted); }
+
+.moon-times {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.moon-divider { color: var(--text-muted); }

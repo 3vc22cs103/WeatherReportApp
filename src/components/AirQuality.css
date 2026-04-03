@@ -1,0 +1,92 @@
+/* AirQuality panel — inherits .panel-card base */
+
+.aq-unavailable {
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 12px 0;
+}
+
+.aq-score-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.aq-circle {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 3px solid var(--aq-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--aq-color) 12%, transparent);
+  flex-shrink: 0;
+}
+.aq-index {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--aq-color);
+  line-height: 1;
+}
+.aq-scale {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.aq-label {
+  font-size: 16px;
+  font-weight: 600;
+}
+.aq-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.aq-bar-wrapper { margin-bottom: 16px; }
+.aq-bar-track {
+  position: relative;
+  height: 6px;
+  background: var(--surface);
+  border-radius: 4px;
+  overflow: visible;
+  margin-bottom: 6px;
+}
+.aq-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease-out;
+}
+.aq-bar-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--card-bg);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.aq-bar-labels {
+  display: flex;
+  justify-content: space-between;
+}
+
+.pollutant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.pollutant-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pollutant-name { font-size: 11px; color: var(--text-muted); }
+.pollutant-value { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.pollutant-unit { font-size: 10px; color: var(--text-muted); }

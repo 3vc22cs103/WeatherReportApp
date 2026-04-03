@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── Design Tokens ──────────────────────────────────── */
+:root {
+  --font: 'Inter', system-ui, sans-serif;
+
+  /* Dark theme (default) */
+  --bg:           #0f1117;
+  --card-bg:      #1a1d27;
+  --surface:      #242736;
+  --border:       #2e3148;
+  --navbar-bg:    rgba(15, 17, 23, 0.85);
+  --tooltip-bg:   #1a1d27;
+
+  --text-primary:   #e8eaed;
+  --text-secondary: #bdc1c6;
+  --text-muted:     #7a7f8a;
+
+  --accent:       #8ab4f8;
+  --accent-glow:  rgba(138, 180, 248, 0.25);
+  --grid-line:    rgba(255,255,255,0.06);
+
+  --skeleton-1: #242736;
+  --skeleton-2: #2e3148;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg:           #f0f4ff;
+  --card-bg:      #ffffff;
+  --surface:      #f5f7ff;
+  --border:       #dde3f0;
+  --navbar-bg:    rgba(240, 244, 255, 0.88);
+  --tooltip-bg:   #ffffff;
+
+  --text-primary:   #1a1d2e;
+  --text-secondary: #4a4f66;
+  --text-muted:     #8891aa;
+
+  --accent:       #1a73e8;
+  --accent-glow:  rgba(26, 115, 232, 0.15);
+  --grid-line:    rgba(0,0,0,0.06);
+
+  --skeleton-1: #eef0f8;
+  --skeleton-2: #dde3f0;
+
+  color-scheme: light;
+}
+
+/* ── Reset & Base ───────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+
+#root { width: 100%; min-height: 100vh; }
+
+/* ── Shared Panel Card ──────────────────────────────── */
+.panel-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+
+/* ── Page Layout ────────────────────────────────────── */
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-content {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 24px 20px 48px;
+}
+
+/* ── Panel Grid (2-col on desktop) ─────────────────── */
+.panels-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.panels-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* ── Error / Empty States ───────────────────────────── */
+.error-boundary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  gap: 16px;
+  padding: 40px;
+}
+.error-icon { font-size: 56px; }
+.error-title { font-size: 22px; font-weight: 600; color: var(--text-primary); }
+.error-msg { font-size: 14px; color: var(--text-muted); max-width: 380px; line-height: 1.6; }
+.error-retry {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 10px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.2s;
+}
+.error-retry:hover { opacity: 0.85; }
+
+/* ── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Utility ────────────────────────────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ── Animations ─────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.35s ease-out both; }
+.fade-in-1 { animation-delay: 0.05s; }
+.fade-in-2 { animation-delay: 0.10s; }
+.fade-in-3 { animation-delay: 0.15s; }
+.fade-in-4 { animation-delay: 0.20s; }
+.fade-in-5 { animation-delay: 0.25s; }
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 900px) {
+  .panels-grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .panels-grid { grid-template-columns: 1fr; }
+  .panels-grid-3 { grid-template-columns: 1fr; }
+  .page-content { padding: 16px 12px 40px; }
+}
